@@ -47,6 +47,29 @@
             border-bottom: 1px dashed #cfb175;
             padding-bottom: 10px;
         }
+        /* 古籍原文引用样式 - 字体调大 */
+        .original-quote {
+            background: #e8d9c6;
+            border-left: 6px solid #b78747;
+            padding: 12px 18px;
+            margin: 15px 0 10px 0;
+            border-radius: 20px 8px 20px 8px;
+            font-size: 1.05rem;      /* 原 0.85rem，调大 */
+            font-weight: 500;
+            color: #3e2a14;
+            font-family: '华文楷书', '楷体', 'Segoe UI', serif;
+            box-shadow: inset 0 0 0 1px #fdf3e4, 0 2px 6px rgba(0,0,0,0.05);
+            line-height: 1.5;
+        }
+        .original-quote::before {
+            content: "📜 《齐民要术》· 大州白堕麴方";
+            display: block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #8b5a2b;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
         .workspace {
             display: flex;
             flex-wrap: wrap;
@@ -252,12 +275,12 @@
             margin: 20px 0;
         }
         .door-icon, .window-icon {
-            font-size: 56px;  /* 门和窗图标放大 */
+            font-size: 56px;
             cursor: pointer;
             transition: transform 0.1s;
         }
         .door-icon span, .window-icon span {
-            font-size: 18px;   /* 开/关文字适当放大 */
+            font-size: 18px;
         }
         .door-icon:hover, .window-icon:hover {
             transform: scale(1.05);
@@ -297,7 +320,7 @@
             margin: 8px auto;
         }
         .day-card .drag-item .item-text {
-            font-size: 14px;   /* 文字等比例放大 */
+            font-size: 14px;
             margin-top: 6px;
         }
         .day-card .static-icon {
@@ -321,6 +344,7 @@
             .day-card .drag-item { width: 70px; height: 70px; font-size: 32px; }
             .door-icon, .window-icon { font-size: 48px; }
             .day-card { width: 160px; }
+            .original-quote { font-size: 0.95rem; padding: 10px 14px; } /* 移动端略微调整但仍比原版大 */
         }
     </style>
 </head>
@@ -332,6 +356,7 @@
 
     <!-- ========================= 第一关 ========================= -->
     <div id="level1Container">
+        <div class="original-quote">“榖三石，蒸兩石，生一石，别磑之令細，然後合和之也。”</div>
         <div class="workspace">
             <div class="station">
                 <h3>🌾 生谷 (三石)</h3>
@@ -372,6 +397,7 @@
 
     <!-- ========================= 第二关（初始隐藏） ========================= -->
     <div id="level2Container" class="hide">
+        <div class="original-quote">“桑葉、胡葈葉、艾葉各二尺圍，長二尺許，合煮之使爛。去滓取汁，以冷水和之，如酒色。”</div>
         <div class="workspace">
             <div class="station">
                 <h3>🌿 草药三味</h3>
@@ -419,6 +445,7 @@
 
     <!-- ========================= 第三关（初始隐藏） ========================= -->
     <div id="level3Container" class="hide">
+        <div class="original-quote">“和麴，燥濕以意酌量。臼中搗三千六百杵訖，餅之。”</div>
         <div class="workspace">
             <div class="station">
                 <h3>🧂 原料</h3>
@@ -457,6 +484,7 @@
 
     <!-- ========================= 第四关（初始隐藏） ========================= -->
     <div id="level4Container" class="hide">
+        <div class="original-quote">“安置暖屋牀上，先布麥稭，厚二寸，然後置麴。上亦與稭二寸覆之。”</div>
         <div class="workspace">
             <div class="station">
                 <h3>🍘 曲饼 (两个)</h3>
@@ -492,6 +520,7 @@
 
     <!-- ========================= 第五关（初始隐藏） ========================= -->
     <div id="level5Container" class="hide">
+        <div class="original-quote">“閉户勿使露見風日。一七日，冷水濕，手拭之令遍，即翻之。至二七日，一例側之。三七日，籠之。四七日，出，置日中，曝令乾。”</div>
         <!-- 阶段一：关门关窗 -->
         <div id="stage1" class="stage-area">
             <div class="door-window-area">
@@ -790,7 +819,7 @@ $(function() {
     $('#backToLevel3Btn').on('click', function() { $level4.addClass('hide'); $level3.removeClass('hide'); resetLevel3(); $nextLevel4Btn.hide(); level3Completed=false; });
     $('#backToLevel4Btn').on('click', function() { $level5.addClass('hide'); $level4.removeClass('hide'); resetLevel4(); $nextLevel5Btn.hide(); level4Completed=false; });
     $('#finishGameBtn4').on('click', function() { $nextLevel5Btn.show(); $level4Msg.html('第四关完成，点击“进入第五关”继续。'); });
-    $('#finishGameBtn5').on('click', function() { alert('恭喜你完成了全部五关！完整再现了《齐民要术》中“大州白堕麴方”的完整工艺。结合《洛阳伽蓝记》的轶事，你已深刻理解刘白堕酒的文化与技术内涵。'); });
+    $('#finishGameBtn5').on('click', function() { alert('🏆 恭喜你完成了全部五关！完整再现了《齐民要术》中“大州白堕麴方”的完整工艺。结合《洛阳伽蓝记》的轶事，你已深刻理解刘白堕酒的文化与技术内涵。'); });
 });
 </script>
 </body>
